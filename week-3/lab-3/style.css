@@ -1,0 +1,58 @@
+
+body {
+    font-family: Arial;
+    margin: 20px;
+}
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: lightblue;
+    text-align: center;
+    padding: 10px;
+}
+body {
+    padding-top: 100px;
+}
+.static {
+    position: static;
+    background-color: lightgreen;
+    padding: 20px;
+    margin: 10px;
+}
+.relative {
+    position: relative;
+    top: 10px;
+    left: 30px;
+    background-color: lightpink;
+    padding: 20px;
+    margin: 10px;
+}
+img {
+    float: left;
+    margin-right: 15px;
+    width: 150px;
+}
+.container {
+    position: relative;
+    height: 200px;
+    background-color: lightyellow;
+}
+.sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 180px;
+    background-color: lightgreen;
+    padding: 10px;
+}
+.content {
+    margin-left: 180px;
+    padding: 10px;
+    background-color: lightgray;
+}
+p {
+    overflow: auto;
+}
