@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Animation Example</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        /* Button styling */
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        /* Hover effect */
+        button:hover {
+            background-color: green;
+        }
+
+        /* Box styling */
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: lightcoral;
+            margin: 50px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 2s linear infinite;
+        }
+
+        /* Animation */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Transition and Animation</h1>
+
+    <h2>Hover Button</h2>
+    <button>Click Me</button>
+
+    <h2>Rotating Box</h2>
+    <div class="box">Hello!</div>
+
+</body>
+</html>
