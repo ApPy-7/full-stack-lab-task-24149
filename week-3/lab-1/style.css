@@ -1,0 +1,49 @@
+
+/* Element selector */
+p {
+    color: blue;
+    font-size: 18px;
+}
+
+/* ID selector */
+#mybox {
+    background-color: lightyellow;
+    border: 2px solid black;
+    padding: 15px;
+    margin: 10px;
+}
+
+/* Class selector */
+.special {
+    color: red;
+    font-weight: bold;
+}
+
+/* Attribute selector */
+a[href*="http"] {
+    color: green;
+    text-decoration: none;
+}
+
+/* Pseudo-class */
+a:hover {
+    color: orange;
+    text-decoration: underline;
+}
+
+/* Pseudo-element */
+p::first-letter {
+    color: red;
+    font-size: 25px;
+}
+
+/* nth-child selector */
+li:nth-child(even) {
+    background-color: lightblue;
+}
+
+/* Before pseudo-element */
+h2::before {
+    content: "* ";
+    color: orange;
+}
