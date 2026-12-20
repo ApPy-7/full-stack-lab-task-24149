@@ -1,0 +1,71 @@
+body {
+    font-family: Arial;
+    margin: 20px;
+}
+
+h1 {
+    color: darkblue;
+    text-align: center;
+}
+
+h2 {
+    color: teal;
+}
+
+/* Font properties */
+.family {
+    font-family: Verdana;
+}
+
+.size {
+    font-size: 24px;
+}
+
+.weight {
+    font-weight: bold;
+}
+
+.style {
+    font-style: italic;
+}
+
+/* Text properties */
+.center {
+    text-align: center;
+}
+
+.right {
+    text-align: right;
+}
+
+.underline {
+    text-decoration: underline;
+}
+
+.strike {
+    text-decoration: line-through;
+}
+
+.upper {
+    text-transform: uppercase;
+}
+
+.capital {
+    text-transform: capitalize;
+}
+
+/* Spacing */
+.letter {
+    letter-spacing: 5px;
+}
+
+.word {
+    word-spacing: 15px;
+}
+
+/* Google Font */
+.google {
+    font-family: 'Pacifico', cursive;
+    font-size: 24px;
+    color: purple;
+}
