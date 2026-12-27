@@ -1,0 +1,313 @@
+========== TASK 9: Rebase and Interactive Rebase ==========
+
+git-lab/rebase-demo
+$ git init -b main
+Initialized empty Git repository in git-lab/rebase-demo/.git/
+[exit 0]
+
+git-lab/rebase-demo
+$ git config --local user.name 'navadeep pantulwar'
+[exit 0]
+
+git-lab/rebase-demo
+$ git config --local user.email <email>
+[exit 0]
+
+git-lab/rebase-demo
+$ git config --local core.autocrlf false
+[exit 0]
+
+git-lab/rebase-demo
+$ git config --local commit.gpgsign false
+[exit 0]
+
+git-lab/rebase-demo
+$ git config --local core.hooksPath .git/hooks
+[exit 0]
+
+git-lab/rebase-demo
+$ git config --local rerere.enabled false
+[exit 0]
+$ write git-lab/rebase-demo/README.txt
+Base
+
+git-lab/rebase-demo
+$ git add -- README.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git commit -m 'Base commit'
+[main (root-commit) 2ef85f6] Base commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git switch -c feature-branch
+Switched to a new branch 'feature-branch'
+[exit 0]
+$ write git-lab/rebase-demo/feature-a.txt
+A
+
+git-lab/rebase-demo
+$ git add -- feature-a.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git commit -m 'Feature A'
+[feature-branch 4226d45] Feature A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 feature-a.txt
+[exit 0]
+$ write git-lab/rebase-demo/feature-b.txt
+B
+
+git-lab/rebase-demo
+$ git add -- feature-b.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git commit -m 'Feature B'
+[feature-branch 0eaedbf] Feature B
+ 1 file changed, 1 insertion(+)
+ create mode 100644 feature-b.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+$ write git-lab/rebase-demo/main.txt
+Main
+
+git-lab/rebase-demo
+$ git add -- main.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git commit -m 'Main update'
+[main 06ee6e4] Main update
+ 1 file changed, 1 insertion(+)
+ create mode 100644 main.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git switch feature-branch
+Switched to branch 'feature-branch'
+[exit 0]
+
+git-lab/rebase-demo
+$ git log --oneline --graph --all
+* 0eaedbf Feature B
+* 4226d45 Feature A
+| * 06ee6e4 Main update
+|/  
+* 2ef85f6 Base commit
+[exit 0]
+
+git-lab/rebase-demo
+$ git rebase main
+Rebasing (1/2)
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/feature-branch.
+[exit 0]
+
+git-lab/rebase-demo
+$ git log --oneline --graph --all
+* 89dfd9f Feature B
+* 0839dc1 Feature A
+* 06ee6e4 Main update
+* 2ef85f6 Base commit
+[exit 0]
+
+git-lab/rebase-demo
+$ git switch -c cleanup
+Switched to a new branch 'cleanup'
+[exit 0]
+$ write git-lab/rebase-demo/draft.txt
+one
+
+git-lab/rebase-demo
+$ git add -- draft.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git commit -m Draft
+[cleanup aca0328] Draft
+ 1 file changed, 1 insertion(+)
+ create mode 100644 draft.txt
+[exit 0]
+$ append git-lab/rebase-demo/draft.txt
+two
+
+git-lab/rebase-demo
+$ git add -- draft.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git commit -m 'Draft fix'
+[cleanup 9354257] Draft fix
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ write git-lab/rebase-demo/detail.txt
+Detail
+
+git-lab/rebase-demo
+$ git add -- detail.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git commit -m Detail
+[cleanup 1558903] Detail
+ 1 file changed, 1 insertion(+)
+ create mode 100644 detail.txt
+[exit 0]
+$ write git-lab/rebase-demo/final.txt
+Final
+
+git-lab/rebase-demo
+$ git add -- final.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git commit -m Final
+[cleanup 5a4a35f] Final
+ 1 file changed, 1 insertion(+)
+ create mode 100644 final.txt
+[exit 0]
+$ write git-lab/rebase-demo/temporary.txt
+Temporary
+
+git-lab/rebase-demo
+$ git add -- temporary.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git commit -m Temporary
+[cleanup 3c40398] Temporary
+ 1 file changed, 1 insertion(+)
+ create mode 100644 temporary.txt
+[exit 0]
+
+git-lab/rebase-demo
+$ git log --oneline -5
+3c40398 Temporary
+5a4a35f Final
+1558903 Detail
+9354257 Draft fix
+aca0328 Draft
+[exit 0]
+
+git-lab/rebase-demo
+$ git rebase -i 'HEAD~5'
+pick aca0328 # Draft
+squash 9354257 # Draft fix
+pick 5a4a35f # Final
+reword 1558903 # Detail
+drop 3c40398 # Temporary
+
+Rebasing (2/5)
+[detached HEAD f067d34] Add complete draft
+ Date: Sun Dec 27 17:33:51 2026 +0530
+ 1 file changed, 2 insertions(+)
+ create mode 100644 draft.txt
+Rebasing (3/5)
+Rebasing (4/5)
+[detached HEAD 17688c0] Add detail documentation
+ Date: Sun Dec 27 17:33:51 2026 +0530
+ 1 file changed, 1 insertion(+)
+ create mode 100644 detail.txt
+Rebasing (5/5)
+Successfully rebased and updated refs/heads/cleanup.
+[exit 0]
+
+git-lab/rebase-demo
+$ git log --oneline -3
+17688c0 Add detail documentation
+a52766e Final
+f067d34 Add complete draft
+[exit 0]
+Unpublished history rewritten only inside the rebase practice repo. No force-push.
+
+git-lab/user1
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user1
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+[exit 0]
+
+git-lab/user1
+$ git status -sb
+## main...origin/main
+[exit 0]
+
+git-lab/user1
+$ git log --oneline --graph --all
+*   311d33b Merge bugfix-count
+|\  
+| * 8434269 Fix task count
+|/  
+* d649bd3 Introduce count bug
+*   2fb1755 Merge feature-view
+|\  
+| *   23cb5dd Merge remote-tracking branch 'origin/main' into feature-view
+| |\  
+| |/  
+|/|   
+* |   0da1538 Merge feature-add
+|\ \  
+| * | acbf501 Implement add task
+|/ /  
+| * 3c54518 Implement view tasks
+|/  
+* 3fb208e Initialize to-do project
+*   a66ab8e Merge branch-X
+|\  
+| *   7d4f6d1 Resolve merge conflict
+| |\  
+| |/  
+|/|   
+* |   cf2392b Merge branch-Y
+|\ \  
+| * | d757d16 Update file from second clone
+|/ /  
+| * 9f45def Update file from user 1
+|/  
+*   f18fbf3 Merge feature-login-page
+|\  
+| * a05a529 Add accessible email input
+| * 4e7265f Add login page
+|/  
+* 79cf317 Add contributor notes
+* 440fc8b Update project README
+* 61a6dd4 Add collaboration conflict example
+| * 5a04cce Reset commit 1
+| | * dcb0cd9 Work on separate branch
+| |/  
+|/|   
+* | 425c679 Add cherry-pick feature
+|/  
+* 53d28c0 Revert "Add revert example"
+* 0931c5c Add revert example
+*   b9d0f8b Resolve README merge conflict
+|\  
+| * 3fb5896 Change feature description
+* | 5484ba3 Change main description
+|/  
+*   ab1269a Merge feature A
+|\  
+| * f75343f Add feature A
+* | f361ba9 Update main README
+|/  
+* 96305ca Add hello Python script
+* b20d684 Update README
+* b165f04 Initial commit
+[exit 0]
+LOCAL ONLY: no GitHub repository, online PRs, issues, Projects, or invitations were created.
+FINISHED. Actual logs: git-lab/logs
