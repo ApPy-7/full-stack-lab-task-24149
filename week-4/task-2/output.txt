@@ -1,0 +1,196 @@
+========== TASK 2: Branching and Merging ==========
+
+git-lab/user1
+$ git branch feature-A
+[exit 0]
+
+git-lab/user1
+$ git switch feature-A
+Switched to branch 'feature-A'
+[exit 0]
+$ write git-lab/user1/featureA.txt
+Feature A
+
+git-lab/user1
+$ git add -- featureA.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Add feature A'
+[feature-A f75343f] Add feature A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 featureA.txt
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+$ append git-lab/user1/README.txt
+Main branch update
+
+git-lab/user1
+$ git add -- README.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Update main README'
+[main f361ba9] Update main README
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+git-lab/user1
+$ git merge --no-ff feature-A -m 'Merge feature A'
+Merge made by the 'ort' strategy.
+ featureA.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 featureA.txt
+[exit 0]
+
+git-lab/user1
+$ git log --oneline --graph --all
+*   ab1269a Merge feature A
+|\  
+| * f75343f Add feature A
+* | f361ba9 Update main README
+|/  
+* 96305ca Add hello Python script
+* b20d684 Update README
+* b165f04 Initial commit
+[exit 0]
+
+git-lab/user1
+$ git switch feature-A
+Switched to branch 'feature-A'
+[exit 0]
+
+git-lab/user1
+$ git merge --ff-only main
+Updating f75343f..ab1269a
+Fast-forward
+ README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+$ write git-lab/user1/README.txt
+Main branch description
+Learning Git commands
+Main branch update
+
+git-lab/user1
+$ git add -- README.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Change main description'
+[main 5484ba3] Change main description
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+git-lab/user1
+$ git switch feature-A
+Switched to branch 'feature-A'
+[exit 0]
+$ write git-lab/user1/README.txt
+Feature A description
+Learning Git commands
+Main branch update
+
+git-lab/user1
+$ git add -- README.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Change feature description'
+[feature-A 3fb5896] Change feature description
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user1
+$ git merge feature-A
+Auto-merging README.txt
+CONFLICT (content): Merge conflict in README.txt
+Automatic merge failed; fix conflicts and then commit the result.
+[exit 1]
+Expected failure verified.
+
+git-lab/user1
+$ git status --short
+UU README.txt
+[exit 0]
+<<<<<<< HEAD
+Main branch description
+=======
+Feature A description
+>>>>>>> feature-A
+Learning Git commands
+Main branch update
+
+$ write git-lab/user1/README.txt
+Combined project description
+Learning Git commands
+Main branch update
+
+git-lab/user1
+$ git add -- README.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Resolve README merge conflict'
+[main b9d0f8b] Resolve README merge conflict
+[exit 0]
+
+git-lab/user1
+$ git branch -d feature-A
+Deleted branch feature-A (was 3fb5896).
+[exit 0]
+
+git-lab/user1
+$ git switch -c temporary-feature
+Switched to a new branch 'temporary-feature'
+[exit 0]
+$ write git-lab/user1/temp.txt
+Temporary feature
+
+git-lab/user1
+$ git add -- temp.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Add temporary feature'
+[temporary-feature da18b55] Add temporary feature
+ 1 file changed, 1 insertion(+)
+ create mode 100644 temp.txt
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user1
+$ git branch -d temporary-feature
+error: the branch 'temporary-feature' is not fully merged
+hint: If you are sure you want to delete it, run 'git branch -D temporary-feature'
+hint: Disable this message with "git config set advice.forceDeleteBranch false"
+[exit 1]
+Expected failure verified.
+
+git-lab/user1
+$ git branch -D temporary-feature
+Deleted branch temporary-feature (was da18b55).
+[exit 0]
+
+git-lab/user1
+$ git branch
+* main
+[exit 0]
