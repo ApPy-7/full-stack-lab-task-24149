@@ -1,0 +1,425 @@
+========== TASK 5: Collaborative Workflow with GitHub ==========
+Two clones use the same account. Independent collaborator invitation and review are not claimed.
+$ append git-lab/user1/README.txt
+User 1 contribution
+
+git-lab/user1
+$ git add -- README.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Update project README'
+[main 440fc8b] Update project README
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+git-lab/user1
+$ git push origin main
+To git-lab/remote.git
+   61a6dd4..440fc8b  main -> main
+[exit 0]
+
+git-lab/user2
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user2
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+   61a6dd4..440fc8b  main       -> origin/main
+Updating 61a6dd4..440fc8b
+Fast-forward
+ README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ write git-lab/user2/contributor.txt
+Second clone contribution
+
+git-lab/user2
+$ git add -- contributor.txt
+[exit 0]
+
+git-lab/user2
+$ git commit -m 'Add contributor notes'
+[main 79cf317] Add contributor notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 contributor.txt
+[exit 0]
+
+git-lab/user2
+$ git push origin main
+To git-lab/remote.git
+   440fc8b..79cf317  main -> main
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user1
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+   440fc8b..79cf317  main       -> origin/main
+Updating 440fc8b..79cf317
+Fast-forward
+ contributor.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 contributor.txt
+[exit 0]
+
+git-lab/user1
+$ git log --oneline -3
+79cf317 Add contributor notes
+440fc8b Update project README
+61a6dd4 Add collaboration conflict example
+[exit 0]
+
+git-lab/user1
+$ git switch -c feature-login-page
+Switched to a new branch 'feature-login-page'
+[exit 0]
+$ write git-lab/user1/login.html
+<h1>Login</h1>
+
+git-lab/user1
+$ git add -- login.html
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Add login page'
+[feature-login-page 4e7265f] Add login page
+ 1 file changed, 1 insertion(+)
+ create mode 100644 login.html
+[exit 0]
+
+git-lab/user1
+$ git push -u origin feature-login-page
+branch 'feature-login-page' set up to track 'origin/feature-login-page'.
+To git-lab/remote.git
+ * [new branch]      feature-login-page -> feature-login-page
+[exit 0]
+Local mode: no online PR; branch will be integrated locally.
+
+git-lab/user1
+$ git diff main...HEAD
+diff --git a/login.html b/login.html
+new file mode 100644
+index 0000000..1284c4a
+--- /dev/null
++++ b/login.html
+@@ -0,0 +1 @@
++<h1>Login</h1>
+[exit 0]
+$ write git-lab/user1/login.html
+<h1>Login</h1>
+<label for="email">Email</label>
+<input id="email" type="email">
+
+git-lab/user1
+$ git add -- login.html
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Add accessible email input'
+[feature-login-page a05a529] Add accessible email input
+ 1 file changed, 2 insertions(+)
+[exit 0]
+
+git-lab/user1
+$ git push
+To git-lab/remote.git
+   4e7265f..a05a529  feature-login-page -> feature-login-page
+[exit 0]
+The improvement is a self-review. Only another real signed-in account can supply independent approval.
+
+git-lab/user2
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user2
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+[exit 0]
+
+git-lab/user2
+$ git fetch origin
+From git-lab/remote
+ * [new branch]      feature-login-page -> origin/feature-login-page
+[exit 0]
+
+git-lab/user2
+$ git merge --no-ff origin/feature-login-page -m 'Merge feature-login-page'
+Merge made by the 'ort' strategy.
+ login.html | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 login.html
+[exit 0]
+
+git-lab/user2
+$ git push origin main
+To git-lab/remote.git
+   79cf317..f18fbf3  main -> main
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user1
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+   79cf317..f18fbf3  main       -> origin/main
+Updating 79cf317..f18fbf3
+Fast-forward
+ login.html | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 login.html
+[exit 0]
+
+git-lab/user1
+$ git switch -c branch-X
+Switched to a new branch 'branch-X'
+[exit 0]
+$ write git-lab/user1/file.txt
+Version from user 1
+
+git-lab/user1
+$ git add -- file.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Update file from user 1'
+[branch-X 9f45def] Update file from user 1
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+git-lab/user1
+$ git push -u origin branch-X
+branch 'branch-X' set up to track 'origin/branch-X'.
+To git-lab/remote.git
+ * [new branch]      branch-X -> branch-X
+[exit 0]
+Local mode: no online PR; branch will be integrated locally.
+
+git-lab/user2
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user2
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+[exit 0]
+
+git-lab/user2
+$ git switch -c branch-Y
+Switched to a new branch 'branch-Y'
+[exit 0]
+$ write git-lab/user2/file.txt
+Version from second clone
+
+git-lab/user2
+$ git add -- file.txt
+[exit 0]
+
+git-lab/user2
+$ git commit -m 'Update file from second clone'
+[branch-Y d757d16] Update file from second clone
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+git-lab/user2
+$ git push -u origin branch-Y
+branch 'branch-Y' set up to track 'origin/branch-Y'.
+To git-lab/remote.git
+ * [new branch]      branch-Y -> branch-Y
+[exit 0]
+Local mode: no online PR; branch will be integrated locally.
+
+git-lab/user2
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user2
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+[exit 0]
+
+git-lab/user2
+$ git fetch origin
+From git-lab/remote
+ * [new branch]      branch-X   -> origin/branch-X
+[exit 0]
+
+git-lab/user2
+$ git merge --no-ff origin/branch-Y -m 'Merge branch-Y'
+Merge made by the 'ort' strategy.
+ file.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+git-lab/user2
+$ git push origin main
+To git-lab/remote.git
+   f18fbf3..cf2392b  main -> main
+[exit 0]
+
+git-lab/user1
+$ git fetch origin
+From git-lab/remote
+ * [new branch]      branch-Y   -> origin/branch-Y
+   f18fbf3..cf2392b  main       -> origin/main
+[exit 0]
+
+git-lab/user1
+$ git merge origin/main
+Auto-merging file.txt
+CONFLICT (content): Merge conflict in file.txt
+Automatic merge failed; fix conflicts and then commit the result.
+[exit 1]
+Expected failure verified.
+<<<<<<< HEAD
+Version from user 1
+=======
+Version from second clone
+>>>>>>> origin/main
+
+
+git-lab/user1
+$ git status --short
+UU file.txt
+[exit 0]
+$ write git-lab/user1/file.txt
+Combined update from both branches
+
+git-lab/user1
+$ git add -- file.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Resolve merge conflict'
+[branch-X 7d4f6d1] Resolve merge conflict
+[exit 0]
+
+git-lab/user1
+$ git push origin branch-X
+To git-lab/remote.git
+   9f45def..7d4f6d1  branch-X -> branch-X
+[exit 0]
+
+git-lab/user2
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user2
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+[exit 0]
+
+git-lab/user2
+$ git fetch origin
+From git-lab/remote
+   9f45def..7d4f6d1  branch-X   -> origin/branch-X
+[exit 0]
+
+git-lab/user2
+$ git merge --no-ff origin/branch-X -m 'Merge branch-X'
+Merge made by the 'ort' strategy.
+ file.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+git-lab/user2
+$ git push origin main
+To git-lab/remote.git
+   cf2392b..a66ab8e  main -> main
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user1
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+   cf2392b..a66ab8e  main       -> origin/main
+Updating f18fbf3..a66ab8e
+Fast-forward
+ file.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+Combined update from both branches
+
+
+git-lab/user1
+$ git log --oneline --graph --all
+*   a66ab8e Merge branch-X
+|\  
+| *   7d4f6d1 Resolve merge conflict
+| |\  
+| |/  
+|/|   
+* |   cf2392b Merge branch-Y
+|\ \  
+| * | d757d16 Update file from second clone
+|/ /  
+| * 9f45def Update file from user 1
+|/  
+*   f18fbf3 Merge feature-login-page
+|\  
+| * a05a529 Add accessible email input
+| * 4e7265f Add login page
+|/  
+* 79cf317 Add contributor notes
+* 440fc8b Update project README
+* 61a6dd4 Add collaboration conflict example
+| * 5a04cce Reset commit 1
+| | * dcb0cd9 Work on separate branch
+| |/  
+|/|   
+* | 425c679 Add cherry-pick feature
+|/  
+* 53d28c0 Revert "Add revert example"
+* 0931c5c Add revert example
+*   b9d0f8b Resolve README merge conflict
+|\  
+| * 3fb5896 Change feature description
+* | 5484ba3 Change main description
+|/  
+*   ab1269a Merge feature A
+|\  
+| * f75343f Add feature A
+* | f361ba9 Update main README
+|/  
+* 96305ca Add hello Python script
+* b20d684 Update README
+* b165f04 Initial commit
+[exit 0]
