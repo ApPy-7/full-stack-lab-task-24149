@@ -1,0 +1,294 @@
+========== TASK 3: Git History and Advanced Operations ==========
+
+git-lab/user1
+$ git log --oneline --graph --all
+*   b9d0f8b Resolve README merge conflict
+|\  
+| * 3fb5896 Change feature description
+* | 5484ba3 Change main description
+|/  
+*   ab1269a Merge feature A
+|\  
+| * f75343f Add feature A
+* | f361ba9 Update main README
+|/  
+* 96305ca Add hello Python script
+* b20d684 Update README
+* b165f04 Initial commit
+[exit 0]
+
+git-lab/user1
+$ git log --oneline --decorate --all
+b9d0f8b (HEAD -> main) Resolve README merge conflict
+5484ba3 Change main description
+3fb5896 Change feature description
+ab1269a Merge feature A
+f361ba9 Update main README
+f75343f Add feature A
+96305ca Add hello Python script
+b20d684 Update README
+b165f04 Initial commit
+[exit 0]
+
+git-lab/user1
+$ git log --stat -2
+commit b9d0f8bd94cd4b513127ac410c2fb7aa4e97dbc4
+Merge: 5484ba3 3fb5896
+Author: navadeep pantulwar <<email>>
+Date:   Sun Dec 27 17:33:38 2026 +0530
+
+    Resolve README merge conflict
+
+commit 5484ba3bb018821e5838e6a059b193ee7ed72571
+Author: navadeep pantulwar <<email>>
+Date:   Sun Dec 27 17:33:38 2026 +0530
+
+    Change main description
+
+ README.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+$ write git-lab/user1/revert.txt
+Revert demonstration
+
+git-lab/user1
+$ git add -- revert.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Add revert example'
+[main 0931c5c] Add revert example
+ 1 file changed, 1 insertion(+)
+ create mode 100644 revert.txt
+[exit 0]
+
+git-lab/user1
+$ git revert HEAD --no-edit
+[main 53d28c0] Revert "Add revert example"
+ Date: Sun Dec 27 17:33:39 2026 +0530
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 revert.txt
+[exit 0]
+
+git-lab/user1
+$ git log --oneline -3
+53d28c0 Revert "Add revert example"
+0931c5c Add revert example
+b9d0f8b Resolve README merge conflict
+[exit 0]
+
+git-lab/user1
+$ git switch -c reset-experiment
+Switched to a new branch 'reset-experiment'
+[exit 0]
+$ append git-lab/user1/reset.txt
+Version 1
+
+git-lab/user1
+$ git add -- reset.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Reset commit 1'
+[reset-experiment 5a04cce] Reset commit 1
+ 1 file changed, 1 insertion(+)
+ create mode 100644 reset.txt
+[exit 0]
+$ append git-lab/user1/reset.txt
+Version 2
+
+git-lab/user1
+$ git add -- reset.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Reset commit 2'
+[reset-experiment 1aa6ee0] Reset commit 2
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ append git-lab/user1/reset.txt
+Version 3
+
+git-lab/user1
+$ git add -- reset.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Reset commit 3'
+[reset-experiment c7406a2] Reset commit 3
+ 1 file changed, 1 insertion(+)
+[exit 0]
+$ append git-lab/user1/reset.txt
+Version 4
+
+git-lab/user1
+$ git add -- reset.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Reset commit 4'
+[reset-experiment f3a05b9] Reset commit 4
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+git-lab/user1
+$ git log --oneline -4
+f3a05b9 Reset commit 4
+c7406a2 Reset commit 3
+1aa6ee0 Reset commit 2
+5a04cce Reset commit 1
+[exit 0]
+
+git-lab/user1
+$ git reset --soft 'HEAD~1'
+[exit 0]
+
+git-lab/user1
+$ git status --short
+M  reset.txt
+[exit 0]
+
+git-lab/user1
+$ git diff --cached --stat
+ reset.txt | 1 +
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+git-lab/user1
+$ git reset --mixed 'HEAD~1'
+Unstaged changes after reset:
+M	reset.txt
+[exit 0]
+
+git-lab/user1
+$ git status --short
+ M reset.txt
+[exit 0]
+
+git-lab/user1
+$ git diff --stat
+ reset.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+[exit 0]
+
+git-lab/user1
+$ git reset --hard 'HEAD~1'
+HEAD is now at 5a04cce Reset commit 1
+[exit 0]
+
+git-lab/user1
+$ git status --short
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user1
+$ git switch -c cherry-feature
+Switched to a new branch 'cherry-feature'
+[exit 0]
+$ write git-lab/user1/cherry.txt
+Cherry-pick example
+
+git-lab/user1
+$ git add -- cherry.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Add cherry-pick feature'
+[cherry-feature 425c679] Add cherry-pick feature
+ 1 file changed, 1 insertion(+)
+ create mode 100644 cherry.txt
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user1
+$ git cherry-pick cherry-feature
+[main 425c679] Add cherry-pick feature
+ Date: Sun Dec 27 17:33:39 2026 +0530
+ 1 file changed, 1 insertion(+)
+ create mode 100644 cherry.txt
+[exit 0]
+$ append git-lab/user1/README.txt
+Work in progress
+
+git-lab/user1
+$ git stash push -m 'Save README work'
+Saved working directory and index state On main: Save README work
+[exit 0]
+
+git-lab/user1
+$ git stash list
+stash@{0}: On main: Save README work
+[exit 0]
+
+git-lab/user1
+$ git switch -c stash-work
+Switched to a new branch 'stash-work'
+[exit 0]
+$ write git-lab/user1/work.txt
+Separate branch work
+
+git-lab/user1
+$ git add -- work.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Work on separate branch'
+[stash-work dcb0cd9] Work on separate branch
+ 1 file changed, 1 insertion(+)
+ create mode 100644 work.txt
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user1
+$ git stash pop
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (f26b145fa99ada0ba05d0c2de39ea961f3524f4c)
+[exit 0]
+
+git-lab/user1
+$ git diff
+diff --git a/README.txt b/README.txt
+index 9a01ab7..b1fdb4a 100644
+--- a/README.txt
++++ b/README.txt
+@@ -1,3 +1,4 @@
+ Combined project description
+ Learning Git commands
+ Main branch update
++Work in progress
+[exit 0]
+
+git-lab/user1
+$ git restore README.txt
+[exit 0]
+$ write git-lab/user1/file.txt
+Initial version
+
+git-lab/user1
+$ git add -- file.txt
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Add collaboration conflict example'
+[main 61a6dd4] Add collaboration conflict example
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file.txt
+[exit 0]
