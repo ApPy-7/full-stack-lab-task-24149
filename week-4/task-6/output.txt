@@ -1,0 +1,73 @@
+========== TASK 6: GitHub Features and Best Practices ==========
+GitHub-only issues/project board not performed in local mode.
+
+git-lab/ignore-demo
+$ git init -b main
+Initialized empty Git repository in git-lab/ignore-demo/.git/
+[exit 0]
+
+git-lab/ignore-demo
+$ git config --local user.name 'navadeep pantulwar'
+[exit 0]
+
+git-lab/ignore-demo
+$ git config --local user.email <email>
+[exit 0]
+
+git-lab/ignore-demo
+$ git config --local core.autocrlf false
+[exit 0]
+
+git-lab/ignore-demo
+$ git config --local commit.gpgsign false
+[exit 0]
+
+git-lab/ignore-demo
+$ git config --local core.hooksPath .git/hooks
+[exit 0]
+
+git-lab/ignore-demo
+$ git config --local rerere.enabled false
+[exit 0]
+$ write git-lab/ignore-demo/app.log
+temporary
+$ write git-lab/ignore-demo/__pycache__/cache.pyc
+temporary
+$ write git-lab/ignore-demo/target/output.jar
+temporary
+$ write git-lab/ignore-demo/node_modules/sample.js
+temporary
+
+git-lab/ignore-demo
+$ git status --short --untracked-files=all
+?? __pycache__/cache.pyc
+?? app.log
+?? node_modules/sample.js
+?? target/output.jar
+[exit 0]
+$ write git-lab/ignore-demo/.gitignore
+*.log
+__pycache__/
+target/
+node_modules/
+
+git-lab/ignore-demo
+$ git status --short
+?? .gitignore
+[exit 0]
+
+git-lab/ignore-demo
+$ git add -- .gitignore
+[exit 0]
+
+git-lab/ignore-demo
+$ git commit -m 'Ignore generated files'
+[main (root-commit) 5f3fdf0] Ignore generated files
+ 1 file changed, 4 insertions(+)
+ create mode 100644 .gitignore
+[exit 0]
+
+git-lab/ignore-demo
+$ git status --short
+[exit 0]
+Open source is conceptual/optional: no unsolicited external PR is created.
