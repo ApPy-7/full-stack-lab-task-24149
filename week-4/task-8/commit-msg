@@ -1,0 +1,6 @@
+#!/bin/sh
+message=$(head -n 1 "$1")
+length=$(printf "%s" "$message" | wc -c)
+if [ "$length" -lt 10 ]; then
+  echo "Commit blocked: message must be at least 10 characters."; exit 1
+fi

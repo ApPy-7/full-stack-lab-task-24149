@@ -1,0 +1,79 @@
+========== TASK 8: Git Hooks and Automation ==========
+
+git-lab/hooks-demo
+$ git init -b main
+Initialized empty Git repository in git-lab/hooks-demo/.git/
+[exit 0]
+
+git-lab/hooks-demo
+$ git config --local user.name 'navadeep pantulwar'
+[exit 0]
+
+git-lab/hooks-demo
+$ git config --local user.email <email>
+[exit 0]
+
+git-lab/hooks-demo
+$ git config --local core.autocrlf false
+[exit 0]
+
+git-lab/hooks-demo
+$ git config --local commit.gpgsign false
+[exit 0]
+
+git-lab/hooks-demo
+$ git config --local core.hooksPath .git/hooks
+[exit 0]
+
+git-lab/hooks-demo
+$ git config --local rerere.enabled false
+[exit 0]
+$ write git-lab/hooks-demo/.git/hooks/pre-commit
+#!/bin/sh
+if git diff --cached --diff-filter=AM -- "*.py" | grep -E '^\+.*(print\(|breakpoint\(|DEBUG)' >/dev/null; then
+  echo "Commit blocked: remove debug statements."; exit 1
+fi
+$ write git-lab/hooks-demo/.git/hooks/commit-msg
+#!/bin/sh
+message=$(head -n 1 "$1")
+length=$(printf "%s" "$message" | wc -c)
+if [ "$length" -lt 10 ]; then
+  echo "Commit blocked: message must be at least 10 characters."; exit 1
+fi
+$ write git-lab/hooks-demo/app.py
+print(123)
+
+git-lab/hooks-demo
+$ git add app.py
+[exit 0]
+
+git-lab/hooks-demo
+$ git commit -m 'Add debug statement'
+Commit blocked: remove debug statements.
+[exit 1]
+Expected failure verified.
+$ write git-lab/hooks-demo/app.py
+value = 123
+
+git-lab/hooks-demo
+$ git add app.py
+[exit 0]
+
+git-lab/hooks-demo
+$ git commit -m fix
+Commit blocked: message must be at least 10 characters.
+[exit 1]
+Expected failure verified.
+
+git-lab/hooks-demo
+$ git commit -m 'Add application value'
+[main (root-commit) bdfaed8] Add application value
+ 1 file changed, 1 insertion(+)
+ create mode 100644 app.py
+[exit 0]
+
+git-lab/hooks-demo
+$ git status -sb
+## main
+[exit 0]
+Post-receive hooks: server-side build/test/deploy; GitHub Actions or webhooks are analogous.
