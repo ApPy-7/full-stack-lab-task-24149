@@ -1,0 +1,350 @@
+========== TASK 7: Collaborative Project Simulation ==========
+
+git-lab/user1
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user1
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+[exit 0]
+$ write git-lab/user1/todo/README.md
+# To-Do List Manager
+Use add.py, view.py and count.py with a task-file path.
+
+git-lab/user1
+$ git add -- todo/README.md
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Initialize to-do project'
+[main 3fb208e] Initialize to-do project
+ 1 file changed, 2 insertions(+)
+ create mode 100644 todo/README.md
+[exit 0]
+
+git-lab/user1
+$ git push origin main
+To git-lab/remote.git
+   a66ab8e..3fb208e  main -> main
+[exit 0]
+
+git-lab/user1
+$ git switch -c feature-add
+Switched to a new branch 'feature-add'
+[exit 0]
+$ write git-lab/user1/todo/add.py
+import sys
+from pathlib import Path
+with Path(sys.argv[1]).open("a", encoding="utf-8") as f:
+    f.write(sys.argv[2]+"\n")
+
+git-lab/user1
+$ python -c 'from pathlib import Path; compile(Path('"'"'todo/add.py'"'"').read_text(), '"'"'todo/add.py'"'"', '"'"'exec'"'"')'
+[exit 0]
+
+git-lab/user1
+$ git add -- todo/add.py
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Implement add task'
+[feature-add acbf501] Implement add task
+ 1 file changed, 4 insertions(+)
+ create mode 100644 todo/add.py
+[exit 0]
+
+git-lab/user1
+$ git push -u origin feature-add
+branch 'feature-add' set up to track 'origin/feature-add'.
+To git-lab/remote.git
+ * [new branch]      feature-add -> feature-add
+[exit 0]
+Local mode: no online PR; branch will be integrated locally.
+
+git-lab/user2
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user2
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+   a66ab8e..3fb208e  main       -> origin/main
+Updating a66ab8e..3fb208e
+Fast-forward
+ todo/README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 todo/README.md
+[exit 0]
+
+git-lab/user2
+$ git switch -c feature-view
+Switched to a new branch 'feature-view'
+[exit 0]
+$ write git-lab/user2/todo/view.py
+import sys
+from pathlib import Path
+p=Path(sys.argv[1])
+print(p.read_text(encoding="utf-8") if p.exists() else "", end="")
+
+git-lab/user2
+$ python -c 'from pathlib import Path; compile(Path('"'"'todo/view.py'"'"').read_text(), '"'"'todo/view.py'"'"', '"'"'exec'"'"')'
+[exit 0]
+
+git-lab/user2
+$ git add -- todo/view.py
+[exit 0]
+
+git-lab/user2
+$ git commit -m 'Implement view tasks'
+[feature-view 3c54518] Implement view tasks
+ 1 file changed, 4 insertions(+)
+ create mode 100644 todo/view.py
+[exit 0]
+
+git-lab/user2
+$ git push -u origin feature-view
+branch 'feature-view' set up to track 'origin/feature-view'.
+To git-lab/remote.git
+ * [new branch]      feature-view -> feature-view
+[exit 0]
+Local mode: no online PR; branch will be integrated locally.
+
+git-lab/user1
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user1
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+[exit 0]
+
+git-lab/user1
+$ git fetch origin
+From git-lab/remote
+ * [new branch]      feature-view -> origin/feature-view
+[exit 0]
+
+git-lab/user1
+$ git merge --no-ff origin/feature-add -m 'Merge feature-add'
+Merge made by the 'ort' strategy.
+ todo/add.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 todo/add.py
+[exit 0]
+
+git-lab/user1
+$ git push origin main
+To git-lab/remote.git
+   3fb208e..0da1538  main -> main
+[exit 0]
+
+git-lab/user2
+$ git fetch origin
+From git-lab/remote
+ * [new branch]      feature-add -> origin/feature-add
+   3fb208e..0da1538  main        -> origin/main
+[exit 0]
+
+git-lab/user2
+$ git merge origin/main --no-edit
+Merge made by the 'ort' strategy.
+ todo/add.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 todo/add.py
+[exit 0]
+
+git-lab/user2
+$ git push
+To git-lab/remote.git
+   3c54518..23cb5dd  feature-view -> feature-view
+[exit 0]
+
+git-lab/user2
+$ git switch main
+Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+Switched to branch 'main'
+[exit 0]
+
+git-lab/user2
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+Updating 3fb208e..0da1538
+Fast-forward
+ todo/add.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 todo/add.py
+[exit 0]
+
+git-lab/user2
+$ git fetch origin
+[exit 0]
+
+git-lab/user2
+$ git merge --no-ff origin/feature-view -m 'Merge feature-view'
+Merge made by the 'ort' strategy.
+ todo/view.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 todo/view.py
+[exit 0]
+
+git-lab/user2
+$ git push origin main
+To git-lab/remote.git
+   0da1538..2fb1755  main -> main
+[exit 0]
+
+git-lab/user1
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user1
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+   0da1538..2fb1755  main       -> origin/main
+Updating 0da1538..2fb1755
+Fast-forward
+ todo/view.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 todo/view.py
+[exit 0]
+$ write git-lab/user1/todo/count.py
+import sys
+from pathlib import Path
+p=Path(sys.argv[1]); print(len(p.read_text().splitlines())+1 if p.exists() else 1)
+
+git-lab/user1
+$ git add -- todo/count.py
+[exit 0]
+
+git-lab/user1
+$ git commit -m 'Introduce count bug'
+[main d649bd3] Introduce count bug
+ 1 file changed, 3 insertions(+)
+ create mode 100644 todo/count.py
+[exit 0]
+
+git-lab/user1
+$ git push origin main
+To git-lab/remote.git
+   2fb1755..d649bd3  main -> main
+[exit 0]
+
+git-lab/user1
+$ python todo/count.py 'git-lab/missing.txt'
+1
+[exit 0]
+
+git-lab/user2
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user2
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+   2fb1755..d649bd3  main       -> origin/main
+Updating 2fb1755..d649bd3
+Fast-forward
+ todo/count.py | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 todo/count.py
+[exit 0]
+
+git-lab/user2
+$ git switch -c bugfix-count
+Switched to a new branch 'bugfix-count'
+[exit 0]
+$ write git-lab/user2/todo/count.py
+import sys
+from pathlib import Path
+p=Path(sys.argv[1]); print(len(p.read_text().splitlines()) if p.exists() else 0)
+
+git-lab/user2
+$ python todo/count.py 'git-lab/missing.txt'
+0
+[exit 0]
+
+git-lab/user2
+$ git add -- todo/count.py
+[exit 0]
+
+git-lab/user2
+$ git commit -m 'Fix task count'
+[bugfix-count 8434269] Fix task count
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+git-lab/user2
+$ git push -u origin bugfix-count
+branch 'bugfix-count' set up to track 'origin/bugfix-count'.
+To git-lab/remote.git
+ * [new branch]      bugfix-count -> bugfix-count
+[exit 0]
+Local mode: no online PR; branch will be integrated locally.
+
+git-lab/user1
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Already on 'main'
+[exit 0]
+
+git-lab/user1
+$ git pull --ff-only origin main
+From git-lab/remote
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+[exit 0]
+
+git-lab/user1
+$ git fetch origin
+From git-lab/remote
+ * [new branch]      bugfix-count -> origin/bugfix-count
+   3c54518..23cb5dd  feature-view -> origin/feature-view
+[exit 0]
+
+git-lab/user1
+$ git merge --no-ff origin/bugfix-count -m 'Merge bugfix-count'
+Merge made by the 'ort' strategy.
+ todo/count.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+git-lab/user1
+$ git push origin main
+To git-lab/remote.git
+   d649bd3..311d33b  main -> main
+[exit 0]
+
+git-lab/user1
+$ python todo/add.py 'git-lab/tasks-test.txt' 'Learn Git'
+[exit 0]
+
+git-lab/user1
+$ python todo/view.py 'git-lab/tasks-test.txt'
+Learn Git
+[exit 0]
+
+git-lab/user1
+$ python todo/count.py 'git-lab/tasks-test.txt'
+1
+[exit 0]
+To-do test passed.
