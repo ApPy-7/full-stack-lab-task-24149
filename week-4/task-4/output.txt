@@ -1,0 +1,71 @@
+========== TASK 4: Connecting Local Git to GitHub ==========
+
+git-lab
+$ git init --bare -b main git-lab/remote.git
+Initialized empty Git repository in git-lab/remote.git/
+[exit 0]
+Local bare remote only; no GitHub changes.
+
+git-lab/user1
+$ git remote add origin git-lab/remote.git
+[exit 0]
+
+git-lab/user1
+$ git remote -v
+origin	git-lab/remote.git (fetch)
+origin	git-lab/remote.git (push)
+[exit 0]
+
+git-lab/user1
+$ git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To git-lab/remote.git
+ * [new branch]      main -> main
+[exit 0]
+
+git-lab/user1
+$ git status -sb
+## main...origin/main
+[exit 0]
+
+git-lab
+$ git clone git-lab/remote.git 'git-lab/user2'
+Cloning into 'git-lab/user2'...
+done.
+[exit 0]
+
+git-lab/user2
+$ git config --local user.name 'navadeep pantulwar'
+[exit 0]
+
+git-lab/user2
+$ git config --local user.email <email>
+[exit 0]
+
+git-lab/user2
+$ git config --local core.autocrlf false
+[exit 0]
+
+git-lab/user2
+$ git config --local commit.gpgsign false
+[exit 0]
+
+git-lab/user2
+$ git config --local core.hooksPath .git/hooks
+[exit 0]
+
+git-lab/user2
+$ git config --local rerere.enabled false
+[exit 0]
+
+git-lab/user2
+$ git log --oneline -3
+61a6dd4 Add collaboration conflict example
+425c679 Add cherry-pick feature
+53d28c0 Revert "Add revert example"
+[exit 0]
+
+git-lab/user2
+$ git status -sb
+## main...origin/main
+[exit 0]
